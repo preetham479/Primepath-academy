@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PrimePath Academy — Education Without Limits</title>
+<style>
+:root{--ink:#10234a;--muted:#64718a;--blue:#123b82;--violet:#d7a928;--bg:#f4f6fb;--line:#e4e9f2;--white:#fff;--gold:#eabf43;--navy:#071b45}
+*{box-sizing:border-box}body{margin:0;font-family:Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Arial;background:var(--bg);color:var(--ink)}
+header{height:76px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 max(5vw,22px);position:sticky;top:0;z-index:5}
+.brand{display:flex;align-items:center;gap:11px;font-weight:850;font-size:21px;letter-spacing:-.6px}.logo{width:38px;height:38px;border-radius:13px;background:linear-gradient(135deg,#08275f,#e4b83d);display:grid;place-items:center;color:white;font-weight:900}
+nav{display:flex;gap:25px;color:var(--muted);font-size:14px}nav a{color:inherit;text-decoration:none}nav a:hover{color:var(--blue)}
+.pill{border:0;border-radius:12px;padding:11px 17px;background:#edf1ff;color:var(--blue);font-weight:750;cursor:pointer}
+main{max-width:1180px;margin:auto;padding:34px 24px 70px}
+.hero{background:linear-gradient(115deg,#071b45,#123b82 62%,#24569a);border-radius:26px;padding:42px;color:#fff;display:grid;grid-template-columns:1.4fr .8fr;gap:20px;overflow:hidden;position:relative}
+.eyebrow{font-size:15px;text-transform:uppercase;letter-spacing:2.2px;color:#d8ddff;font-weight:850;margin-bottom:14px}.hero h1{font-size:clamp(32px,5vw,53px);line-height:1.06;letter-spacing:-1.8px;margin:13px 0}.hero p{color:#e1e5ff;max-width:540px;line-height:1.65}.hero .founder{font-size:14px;color:#fff;margin:8px 0 2px}.hero-art{display:grid;place-items:center;font-size:110px;filter:drop-shadow(0 15px 22px #17214a66)}
+.hero .pill{background:#fff;color:#4058d7;margin-top:12px}
+.section-head{display:flex;justify-content:space-between;align-items:end;margin:34px 0 17px;gap:15px}.section-head h2{margin:0;font-size:22px;letter-spacing:-.5px}.section-head p{margin:5px 0 0;color:var(--muted);font-size:13px}
+select{border:1px solid var(--line);border-radius:12px;background:#fff;padding:11px 14px;color:var(--ink);font-weight:700;outline:none}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;margin-top:20px}.stat,.card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:19px}.stat small{color:var(--muted)}.stat strong{display:block;font-size:25px;margin-top:7px}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}.subject{background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px;text-align:left;cursor:pointer;transition:.2s}.subject:hover{transform:translateY(-3px);box-shadow:0 12px 28px #24365b12}.subject .emoji{font-size:27px}.subject h3{margin:12px 0 5px}.subject p{margin:0;color:var(--muted);font-size:12px}
+.lessons{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.lesson{background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px}.tag{display:inline-block;font-size:11px;font-weight:800;padding:6px 9px;border-radius:8px;background:#eef1ff;color:#123b82}.lesson h3{font-size:16px;margin:13px 0 7px}.lesson p{font-size:13px;color:var(--muted);line-height:1.5}.lesson button{border:0;background:#f0f3ff;color:#123b82;border-radius:10px;padding:10px 13px;font-weight:750;cursor:pointer}
+.progressbar{height:8px;border-radius:20px;background:#edf0f7;overflow:hidden;margin-top:12px}.progressbar span{display:block;height:100%;width:0;background:linear-gradient(90deg,#123b82,#eabf43);border-radius:20px}
+.board-panel{margin:38px 0 0;padding:28px;background:linear-gradient(135deg,#172b55,#344a91);border-radius:22px;color:#fff;text-align:center;box-shadow:0 16px 35px #1b2d551a}
+.board-panel h2{margin:0 0 8px;font-size:24px;letter-spacing:-.5px}
+.board-panel p{margin:0;color:#dce5ff;font-size:14px;line-height:1.6}
+.board-options{display:flex;justify-content:center;align-items:center;gap:12px;flex-wrap:wrap;margin-top:20px}
+.board-options span{display:inline-flex;align-items:center;justify-content:center;min-width:145px;padding:13px 19px;border:1px solid #ffffff40;border-radius:13px;background:#ffffff14;font-weight:850;letter-spacing:.5px}
+.board-options b{color:#b8c8ff}
+footer{text-align:center;padding:26px;color:#8791a5;font-size:12px}
+.modal{position:fixed;inset:0;background:#101a35a8;display:none;place-items:center;padding:18px;z-index:10}.modal.show{display:grid}.dialog{background:#fff;border-radius:22px;padding:25px;max-width:520px;width:100%;max-height:85vh;overflow:auto}.dialog h2{margin-top:0}.question{padding:14px;background:#f6f7fc;border-radius:13px;margin:12px 0}.answers{display:grid;gap:8px}.answers button{padding:11px;border:1px solid var(--line);background:white;border-radius:10px;text-align:left;cursor:pointer}.answers button:hover{border-color:var(--blue)}.close{float:right;border:0;background:#f0f2f8;border-radius:9px;padding:7px 11px;cursor:pointer}
+@media(max-width:850px){.grid{grid-template-columns:repeat(2,1fr)}.lessons{grid-template-columns:1fr 1fr}.hero{grid-template-columns:1fr}.hero-art{display:none}}
+@media(max-width:560px){header{height:auto;min-height:76px;flex-wrap:wrap;padding-top:12px;padding-bottom:12px}nav{display:flex;gap:14px;font-size:12px;order:3;width:100%;padding:8px 0 2px}main{padding:20px 15px 45px}.hero{padding:27px 23px}.stats{gap:8px}.stat{padding:13px}.stat strong{font-size:20px}.lessons{grid-template-columns:1fr}.section-head{align-items:start;flex-direction:column}}
+.hero .boards{font-size:13px;font-weight:800;letter-spacing:1.1px;color:#e2e8ff;margin:8px 0 14px}.hero .boards span{padding:0 7px;color:#aebdff}
+</style>
+</head>
+<body>
+<header><div class="brand"><div class="logo">E</div>primepath academy</div><nav><a href="#home" onclick="showPage('home')">Home</a><a href="#courses" onclick="showPage('courses')">My Courses</a><a href="#progress" onclick="showPage('home')">My progress</a></nav><button class="pill" onclick="document.getElementById('classSelect').focus()">Choose class ↓</button></header>
+<main>
+<div id="homePage">
+<section class="hero" id="home"><div><div class="brand-promo"><div class="eyebrow">PRIMEPATH ACADEMY</div><h1>Education<br>Without Limits.</h1><p class="founder">Founded by <strong>Preetham BS</strong></p></div><p>Explore school subjects, build confidence with quick lessons and test what you know — one step at a time.</p><button class="pill" onclick="document.getElementById('subjects').scrollIntoView({behavior:'smooth'})">Explore learning →</button></div><div class="hero-art">📚</div></section>
+<div class="section-head"><div><h2>Your learning dashboard</h2><p>Choose your board and class to see your learning space.</p></div><div style="display:flex;gap:9px;flex-wrap:wrap"><select id="boardSelect" aria-label="Choose board"><option>ICSE</option><option>CBSE</option><option>State Board</option></select><select id="classSelect" aria-label="Choose class"></select></div></div>
+<section class="stats" id="progress"><div class="stat"><small>Selected class</small><strong id="classStat">Class 1</strong></div><div class="stat"><small>Quizzes completed</small><strong id="quizStat">0</strong></div><div class="stat"><small>Learning points</small><strong id="pointsStat">0</strong></div></section>
+<section id="subjects"><div class="section-head"><div><h2>Explore subjects</h2><p>Pick a subject and start learning.</p></div></div><div class="grid" id="subjectGrid"></div></section>
+<section id="lessons"><div class="section-head"><div><h2>Featured lessons</h2><p>Short starter lessons to get you going.</p></div></div><div class="lessons" id="lessonGrid"></div></section>
+<section id="coursesPage" style="display:none">
+  <div class="section-head"><div><h2>My Courses</h2><p id="courseIntro">Choose a subject to explore its available learning units.</p></div><button class="pill" onclick="showPage('home')">← Back to Home</button></div>
+  <div class="card" style="margin-bottom:18px;display:flex;gap:12px;align-items:center;flex-wrap:wrap"><strong>Learning path:</strong><span id="coursePath" class="tag">ICSE · Class 1</span><span style="color:var(--muted);font-size:13px">Your selected board and class are applied to this course list.</span></div>
+  <div class="grid" id="courseSubjectGrid"></div>
+  <div class="section-head"><div><h2 id="courseLessonsTitle">Available lessons</h2><p>Sample starter content for now; full board-wise syllabus and lesson libraries are the next content phase.</p></div></div>
+  <div class="lessons" id="courseLessonGrid"></div>
+</section>
+<section class="board-panel" aria-label="Supported education boards">
+<h2>One Learning Space. Every Board.</h2>
+<p>Choose your curriculum and learn with PRIMEPATH ACADEMY.</p>
+<div class="board-options">
+<span>ICSE</span><b>→</b><span>CBSE</span><b>→</b><span>STATE BOARDS</span>
+</div>
+</section>
+</div>
+</main>
+<footer>© 2026 PrimePath Academy · Education Without Limits.</footer>
+<div class="modal" id="modal"><div class="dialog"><button class="close" onclick="closeModal()">Close ✕</button><div id="modalContent"></div></div></div>
+<script>
+const subjects=[
+ {name:"Mathematics",emoji:"➗",desc:"Numbers, patterns & problem-solving",color:"#eef1ff"},
+ {name:"Science",emoji:"🔬",desc:"Discover how the world works",color:"#e9f8f2"},
+ {name:"English",emoji:"📖",desc:"Reading, writing & communication",color:"#fff2e8"},
+ {name:"Social Studies",emoji:"🌍",desc:"People, places & history",color:"#f4edff"},
+ {name:"Computer",emoji:"💻",desc:"Digital skills & logical thinking",color:"#eaf6ff"},
+ {name:"General Knowledge",emoji:"💡",desc:"Explore facts about the world",color:"#fff8df"},
+ {name:"Environmental Studies",emoji:"🌱",desc:"Nature and our environment",color:"#eaf8eb"},
+ {name:"Languages",emoji:"🗣️",desc:"Build language skills",color:"#ffedf3"}
+];
+const lessons=[
+ {subject:"Mathematics",title:"Understanding numbers",desc:"Learn how numbers help us count, compare and solve everyday problems.",level:"Beginner",type:"lesson"},
+ {subject:"Science",title:"Living and non-living things",desc:"Discover the differences between living things and objects around us.",level:"Beginner",type:"lesson"},
+ {subject:"English",title:"Parts of a sentence",desc:"Explore how words work together to make clear sentences.",level:"Beginner",type:"lesson"}
+];
+const quizData=[
+ {q:"Which number comes after 29?",a:["28","30","31"],correct:1,explain:"30 comes immediately after 29."},
+ {q:"Which of these is a living thing?",a:["Stone","Chair","Tree"],correct:2,explain:"A tree is living: it grows and needs water and air."},
+ {q:"Which word is a naming word (noun)?",a:["Quickly","Garden","Run"],correct:1,explain:"Garden names a place, so it is a noun."}
+];
+let stats=JSON.parse(localStorage.getItem("primepathStats")||'{"quizzes":0,"points":0}');
+const sel=document.getElementById("classSelect");
+const boardSel=document.getElementById("boardSelect");
+boardSel.value=localStorage.getItem("primepathBoard")||"ICSE";
+boardSel.addEventListener("change",()=>{localStorage.setItem("primepathBoard",boardSel.value);render()});
+for(let i=1;i<=10;i++){let o=document.createElement("option");o.value=i;o.textContent="Class "+i;sel.appendChild(o)}
+sel.value=localStorage.getItem("primepathClass")||"1";
+function render(){
+ const cls=sel.value;localStorage.setItem("primepathClass",cls);
+ document.getElementById("classStat").textContent="Class "+cls+" · "+boardSel.value;
+ document.getElementById("quizStat").textContent=stats.quizzes;
+ document.getElementById("pointsStat").textContent=stats.points;
+ document.getElementById("subjectGrid").innerHTML=subjects.map(s=>`<button class="subject" onclick="showSubject('${s.name}')"><div class="emoji">${s.emoji}</div><h3>${s.name}</h3><p>${s.desc}</p></button>`).join("");
+ document.getElementById("lessonGrid").innerHTML=lessons.map((l,i)=>`<article class="lesson"><span class="tag">${l.subject} · Class ${cls}</span><h3>${l.title}</h3><p>${l.desc}</p><button onclick="showLesson(${i})">Open lesson →</button></article>`).join("");
+ renderCourses();
+}
+sel.addEventListener("change",render);
+function showPage(page){const home=page!=="courses";document.getElementById("homePage").style.display=home?"block":"none";document.getElementById("coursesPage").style.display=home?"none":"block";if(!home){renderCourses();window.scrollTo({top:0,behavior:"smooth"})}}
+function renderCourses(){
+ const cls=sel.value, board=boardSel.value;
+ document.getElementById("coursePath").textContent=board+" · Class "+cls;
+ document.getElementById("courseIntro").textContent="Browse starter courses for Class "+cls+" under "+board+".";
+ document.getElementById("courseSubjectGrid").innerHTML=subjects.map(s=>`<button class="subject" onclick="filterCourseLessons('${s.name}')"><div class="emoji">${s.emoji}</div><h3>${s.name}</h3><p>${s.desc}</p><span class="tag" style="margin-top:12px">Explore course →</span></button>`).join("");
+ document.getElementById("courseLessonsTitle").textContent="Starter lessons · Class "+cls;
+ document.getElementById("courseLessonGrid").innerHTML=lessons.map((l,i)=>`<article class="lesson"><span class="tag">${l.subject} · ${board} · Class ${cls}</span><h3>${l.title}</h3><p>${l.desc}</p><button onclick="showLesson(${i})">Start learning →</button></article>`).join("");
+}
+function filterCourseLessons(subject){const list=lessons.map((l,i)=>({l,i})).filter(x=>x.l.subject===subject);document.getElementById("courseLessonsTitle").textContent=subject+" · Class "+sel.value;document.getElementById("courseLessonGrid").innerHTML=list.length?list.map(({l,i})=>`<article class="lesson"><span class="tag">${l.subject} · ${boardSel.value} · Class ${sel.value}</span><h3>${l.title}</h3><p>${l.desc}</p><button onclick="showLesson(${i})">Start learning →</button></article>`).join(""):`<article class="lesson"><span class="tag">${subject}</span><h3>Course content coming soon</h3><p>We have not added lesson material for this subject yet. This area is ready for the next content update.</p></article>`;document.getElementById("courseLessonsTitle").scrollIntoView({behavior:"smooth",block:"start"})}
+function showSubject(name){document.getElementById("modalContent").innerHTML=`<h2>${name}</h2><p>Welcome to ${name} for Class ${sel.value}. Choose a starter activity below.</p><div class="question"><b>Learning tip</b><p>Study one small idea at a time. Read carefully, write your own example, and practise regularly.</p></div><button class="pill" onclick="startQuiz()">Try a quick quiz →</button>`;openModal()}
+function showLesson(i){let l=lessons[i];document.getElementById("modalContent").innerHTML=`<span class="tag">${l.subject} · Class ${sel.value}</span><h2>${l.title}</h2><p>${l.desc}</p><div class="question"><b>Remember</b><p>Learning becomes easier when you connect a new idea to something you already know. Write down one example from everyday life.</p></div><p><b>Your mini task:</b> Explain this topic in two sentences using your own words.</p><button class="pill" onclick="startQuiz()">Check your knowledge →</button>`;openModal()}
+let qIndex=0,score=0;
+function startQuiz(){qIndex=0;score=0;showQuestion()}
+function showQuestion(){let q=quizData[qIndex];document.getElementById("modalContent").innerHTML=`<span class="tag">Quick quiz · ${qIndex+1} of ${quizData.length}</span><h2>Test your knowledge</h2><div class="question"><b>${q.q}</b></div><div class="answers">${q.a.map((a,i)=>`<button onclick="answer(${i})">${a}</button>`).join("")}</div><p id="feedback"></p>`}
+function answer(i){let q=quizData[qIndex];let good=i===q.correct;if(good)score++;document.querySelectorAll(".answers button").forEach((b,j)=>{b.disabled=true;if(j===q.correct)b.style.borderColor="#27a36a"});document.getElementById("feedback").textContent=(good?"Correct! ":"Not quite. ")+q.explain;let b=document.createElement("button");b.className="pill";b.style.marginTop="12px";b.textContent=qIndex===quizData.length-1?"See result":"Next question";b.onclick=()=>{qIndex++;if(qIndex<quizData.length)showQuestion();else finishQuiz()};document.getElementById("modalContent").appendChild(b)}
+function finishQuiz(){stats.quizzes++;stats.points+=score*10;localStorage.setItem("primepathStats",JSON.stringify(stats));render();document.getElementById("modalContent").innerHTML=`<h2>Well done! 🎉</h2><p>You scored <b>${score} out of ${quizData.length}</b>.</p><p>You earned <b>${score*10} learning points</b>.</p><button class="pill" onclick="closeModal()">Back to dashboard</button>`}
+function openModal(){document.getElementById("modal").classList.add("show")}
+function closeModal(){document.getElementById("modal").classList.remove("show")}
+render();
+</script>
+</body></html>
